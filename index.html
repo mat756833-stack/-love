@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>আশা % আকাশ · লাভ রেইন</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #1a0c0c;
+            font-family: 'Noto Serif Bengali', serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* ===== 4K লাইভ লাভ ইমোজি রেইন ===== */
+        .love-rain {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 5;
+            overflow: hidden;
+        }
+
+        .love-rain span {
+            position: absolute;
+            top: -10px;
+            font-size: 25px;
+            color: #ff3333;
+            opacity: 0.9;
+            text-shadow: 0 0 15px #ff0000, 0 0 30px #ff6666;
+            animation: rain linear infinite;
+            user-select: none;
+        }
+
+        @keyframes rain {
+            0% {
+                transform: translateY(-10px) rotate(0deg);
+                opacity: 0.9;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0.3;
+            }
+        }
+
+        /* ===== মূল কার্ড ===== */
+        .card {
+            max-width: 1000px;
+            width: 100%;
+            background: rgba(255, 245, 240, 0.95);
+            backdrop-filter: blur(5px);
+            border-radius: 80px 30px 80px 30px;
+            box-shadow: 0 0 40px rgba(255, 50, 50, 0.6);
+            padding: 70px 60px;
+            position: relative;
+            z-index: 20;
+            border: 4px solid #ffa0a0;
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: scale(1.01);
+            box-shadow: 0 0 70px #ff4d4d;
+        }
+
+        /* ===== স্ট্যাটিক লাভ ব্যাকগ্রাউন্ড (হালকা) ===== */
+        .static-love-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            align-items: center;
+            opacity: 0.12;
+            z-index: 1;
+        }
+
+        .static-love-bg span {
+            font-size: 70px;
+            color: #ff0000;
+            margin: 20px;
+            user-select: none;
+            filter: drop-shadow(0 0 8px #ff8888);
+        }
+
+        /* ===== কন্টেন্ট ===== */
+        .content {
+            position: relative;
+            z-index: 30;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 80px;
+        }
+
+        /* ===== নাম: আশা % আকাশ ===== */
+        .name {
+            font-size: 5.8rem;
+            font-weight: 900;
+            color: #8b0000;
+            text-align: center;
+            line-height: 1.2;
+            letter-spacing: 8px;
+            word-break: break-word;
+            background: rgba(255, 220, 220, 0.5);
+            padding: 20px 50px;
+            border-radius: 150px 30px 150px 30px;
+            display: inline-block;
+            border: 5px solid #ff6f6f;
+            box-shadow: 0 10px 0 #b34747, 0 20px 30px rgba(255, 0, 0, 0.3);
+            text-shadow: 3px 3px 0 #ffe0e0;
+        }
+
+        .name::before {
+            content: "❤️";
+            font-size: 5rem;
+            margin-right: 20px;
+            color: red;
+            filter: drop-shadow(0 5px 8px #cc0000);
+        }
+
+        .name::after {
+            content: "❤️";
+            font-size: 5rem;
+            margin-left: 20px;
+            color: red;
+            filter: drop-shadow(0 5px 8px #cc0000);
+        }
+
+        /* ===== উক্তি ===== */
+        .uktii {
+            font-size: 4rem;
+            font-weight: 800;
+            color: #6b1a1a;
+            text-align: center;
+            line-height: 1.5;
+            background: rgba(255, 235, 235, 0.8);
+            padding: 50px 45px;
+            border-radius: 100px 30px 100px 30px;
+            border: 6px dashed #ff4d4d;
+            box-shadow: 
+                0 0 0 12px rgba(255, 100, 100, 0.15),
+                0 20px 40px #ff9999;
+            word-break: break-word;
+            backdrop-filter: blur(4px);
+            width: 100%;
+            letter-spacing: 2px;
+        }
+
+        /* ===== কাউন্টডাউন ওভারলে ===== */
+        .countdown-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.75);
+            backdrop-filter: blur(5px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+            color: white;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.5s ease;
+        }
+
+        .countdown-overlay.show {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .countdown-number {
+            font-size: 12rem;
+            font-weight: 900;
+            color: #ff4d4d;
+            text-shadow: 0 0 40px #ff0000, 0 0 80px #ff6666;
+            animation: pulse 1s infinite;
+            line-height: 1;
+            margin-bottom: 30px;
+        }
+
+        .countdown-text {
+            font-size: 2.5rem;
+            color: #ffb3b3;
+            letter-spacing: 12px;
+            font-weight: 600;
+        }
+
+        .countdown-sub {
+            font-size: 1.8rem;
+            color: #ffe6e6;
+            margin-top: 30px;
+            opacity: 0.9;
+            font-family: 'Noto Serif Bengali', serif;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        /* ===== ভিডিও কন্টেইনার ===== */
+        .video-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 200;
+            display: none;
+            background: black;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .video-container video {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            background: black;
+        }
+
+        .skip-btn {
+            position: absolute;
+            bottom: 30px;
+            right: 30px;
+            background: rgba(255, 77, 77, 0.8);
+            color: white;
+            border: 2px solid white;
+            padding: 15px 35px;
+            border-radius: 50px;
+            font-size: 1.4rem;
+            font-weight: bold;
+            cursor: pointer;
+            z-index: 250;
+            backdrop-filter: blur(5px);
+            transition: all 0.3s ease;
+            font-family: 'Noto Serif Bengali', serif;
+        }
+
+        .skip-btn:hover {
+            background: #ff1a1a;
+            transform: scale(1.05);
+            box-shadow: 0 0 30px red;
+        }
+
+        /* মোবাইল */
+        @media (max-width: 700px) {
+            .card { padding: 45px 30px; }
+            .name { font-size: 3.5rem; }
+            .name::before, .name::after { font-size: 3rem; }
+            .uktii { font-size: 2.5rem; padding: 35px 25px; }
+            .love-rain span { font-size: 20px; }
+            .countdown-number { font-size: 8rem; }
+            .countdown-text { font-size: 1.8rem; }
+        }
+
+        @media (max-width: 450px) {
+            .name { font-size: 2.6rem; }
+            .name::before, .name::after { font-size: 2.2rem; }
+            .uktii { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== 4K লাইভ লাভ রেইন ===== -->
+    <div class="love-rain" id="loveRain"></div>
+
+    <!-- ===== কাউন্টডাউন ওভারলে ===== -->
+    <div class="countdown-overlay" id="countdownOverlay">
+        <div class="countdown-number" id="countdownNumber">৪</div>
+        <div class="countdown-text">সেকেন্ড</div>
+        <div class="countdown-sub">❤️ আকাশ ভরা ভালোবাসা ❤️</div>
+    </div>
+
+    <!-- ===== ভিডিও কন্টেইনার ===== -->
+    <div class="video-container" id="videoContainer">
+        <video id="myVideo" playsinline>
+            <source src="akas.mp4" type="video/mp4">
+            আপনার ব্রাউজার ভিডিও সাপোর্ট করে না।
+        </video>
+        <button class="skip-btn" id="skipBtn">স্কিপ ⏭️</button>
+    </div>
+
+    <!-- ===== মূল কার্ড ===== -->
+    <div class="card">
+        <!-- স্ট্যাটিক লাভ ব্যাকগ্রাউন্ড -->
+        <div class="static-love-bg">
+            <span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span>
+            <span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span>
+            <span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span>
+        </div>
+
+        <!-- কন্টেন্ট — শুধু নাম ও উক্তি -->
+        <div class="content">
+            <div class="name">
+                আশা % আকাশ
+            </div>
+            <div class="uktii">
+                সুখী হও আমার প্রিয় মানুষ<br>তোমার প্রিয় মানুষকে নিয়ে
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ===== 4K লাইভ লাভ রেইন জেনারেটর =====
+        const rainContainer = document.getElementById('loveRain');
+        const totalHearts = 80;
+        
+        for (let i = 0; i < totalHearts; i++) {
+            createHeart();
+        }
+
+        function createHeart() {
+            const heart = document.createElement('span');
+            heart.innerHTML = '❤️';
+            const left = Math.random() * 100;
+            const size = Math.floor(Math.random() * 25) + 18;
+            const duration = Math.random() * 5 + 4;
+            const delay = Math.random() * -20;
+            
+            heart.style.left = left + '%';
+            heart.style.fontSize = size + 'px';
+            heart.style.animationDuration = duration + 's';
+            heart.style.animationDelay = delay + 's';
+            heart.style.opacity = Math.random() * 0.6 + 0.4;
+            
+            rainContainer.appendChild(heart);
+        }
+
+        setInterval(() => {
+            const newHeart = document.createElement('span');
+            newHeart.innerHTML = '❤️';
+            
+            const left = Math.random() * 100;
+            const size = Math.floor(Math.random() * 28) + 16;
+            const duration = Math.random() * 6 + 4;
+            
+            newHeart.style.left = left + '%';
+            newHeart.style.fontSize = size + 'px';
+            newHeart.style.animationDuration = duration + 's';
+            newHeart.style.animationDelay = '0s';
+            newHeart.style.opacity = Math.random() * 0.7 + 0.3;
+            
+            rainContainer.appendChild(newHeart);
+            
+            if (rainContainer.children.length > 150) {
+                rainContainer.removeChild(rainContainer.children[0]);
+            }
+        }, 400);
+
+        // ===== কাউন্টডাউন ও ভিডিও কন্ট্রোল =====
+        const countdownOverlay = document.getElementById('countdownOverlay');
+        const countdownElement = document.getElementById('countdownNumber');
+        const videoContainer = document.getElementById('videoContainer');
+        const video = document.getElementById('myVideo');
+        const skipBtn = document.getElementById('skipBtn');
+
+        // বাংলা সংখ্যা অ্যারে
+        const banglaNumbers = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+
+        // ভিডিও শেষ হলে UI দেখাবে
+        video.addEventListener('ended', function() {
+            videoContainer.style.display = 'none';
+            video.pause();
+            video.currentTime = 0;
+            startCountdown(); // আবার কাউন্টডাউন শুরু করবে
+        });
+
+        // স্কিপ বাটন - ভিডিও স্কিপ করে UI দেখাবে
+        skipBtn.addEventListener('click', function() {
+            videoContainer.style.display = 'none';
+            video.pause();
+            video.currentTime = 0;
+            startCountdown(); // আবার কাউন্টডাউন শুরু করবে
+        });
+
+        // কাউন্টডাউন ফাংশন
+        function startCountdown() {
+            let countdown = 4;
+            countdownOverlay.classList.add('show');
+            countdownElement.textContent = banglaNumbers[countdown];
+            
+            const countdownTimer = setInterval(() => {
+                countdown--;
+                
+                if (countdown >= 0) {
+                    countdownElement.textContent = banglaNumbers[countdown];
+                }
+                
+                if (countdown <= 0) {
+                    clearInterval(countdownTimer);
+                    
+                    // কাউন্টডাউন ওভারলে লুকাও
+                    countdownOverlay.classList.remove('show');
+                    
+                    // ভিডিও চালাও
+                    setTimeout(() => {
+                        videoContainer.style.display = 'flex';
+                        video.play().catch(e => {
+                            console.log('অটোপ্লে ব্লক থাকতে পারে:', e);
+                            // ম্যানুয়াল প্লে এর অপশন
+                            videoContainer.style.display = 'flex';
+                        });
+                    }, 500);
+                }
+            }, 1000);
+        }
+
+        // কাউন্টডাউন ওভারলে ক্লিক করলে সরাসরি ভিডিও
+        countdownOverlay.addEventListener('click', function() {
+            countdownOverlay.classList.remove('show');
+            videoContainer.style.display = 'flex';
+            video.play().catch(e => console.log(e));
+        });
+
+        // পেজ লোড হওয়ার ১ সেকেন্ড পর কাউন্টডাউন শুরু
+        window.addEventListener('load', function() {
+            setTimeout(() => {
+                startCountdown();
+            }, 1000);
+        });
+
+        // ভিডিও লোড না হলে এরর হ্যান্ডলিং
+        video.addEventListener('error', function(e) {
+            console.error('ভিডিও লোড হয়নি:', e);
+            alert('akas.mp4 ফাইলটি একই ফোল্ডারে রাখুন!\n\nভিডিও ছাড়াই UI দেখানো হচ্ছে।');
+            videoContainer.style.display = 'none';
+            countdownOverlay.classList.remove('show');
+        });
+    </script>
+</body>
+</html>
